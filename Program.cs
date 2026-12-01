@@ -36,6 +36,7 @@ namespace AvatarBattleArena
             bool keepPlaying = true;
             bool avatarOneStarts = true;
             int menuChoice;
+            int matchCounter = 0;
 
             WriteLine(
                 "================================\n" +
@@ -51,7 +52,8 @@ namespace AvatarBattleArena
                 RunBattle(
                     avatarOne,
                     avatarTwo,
-                    avatarOneStarts
+                    avatarOneStarts,
+                    matchCounter
                 );
 
                 //Each time a battle ends, the program switches which avatar gets to go first next time.
@@ -67,7 +69,7 @@ namespace AvatarBattleArena
 
                 if (menuChoice == 1)
                 {
-
+                    matchCounter++;
                     WriteLine(
                         "\nPreparing another battle..."
                     );
@@ -268,7 +270,8 @@ namespace AvatarBattleArena
         static void RunBattle(
             string[] avatarOne,
             string[] avatarTwo,
-            bool avatarOneStarts)
+            bool avatarOneStarts,
+            int matchCounter)
         {
             const int MaximumExchanges = 7;
 
@@ -301,6 +304,9 @@ namespace AvatarBattleArena
             WriteLine(
                 "\n================================\n" +
                 "          BATTLE BEGINS!        \n" +
+                "================================" +
+                $"          MATCH #{matchCounter}             " +
+                $" {avatarOne} vs. {avatarTwo} " +
                 "================================"
             );
 
