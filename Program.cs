@@ -38,6 +38,8 @@ namespace AvatarBattleArena
             bool keepPlaying = true;
             bool avatarOneStarts = true;
             int menuChoice;
+
+            //int matchCounter = 0;
             int matchNumber = 0;
             WriteLine(Directory.GetCurrentDirectory());
             WriteLine(
@@ -57,6 +59,8 @@ namespace AvatarBattleArena
                     avatarOne,
                     avatarTwo,
                     avatarOneStarts,
+
+                    //matchCounter
                     matchNumber
                 );
 
@@ -73,7 +77,7 @@ namespace AvatarBattleArena
 
                 if (menuChoice == 1)
                 {
-
+                    matchCounter++;
                     WriteLine(
                         "\nPreparing another battle..."
                     );
@@ -113,9 +117,6 @@ namespace AvatarBattleArena
             string[] fileContents;
             string fileName;
             bool validCard = false;
-            int attack;
-            int defense;
-            int health;
 
             while (!validCard)
             {
@@ -199,33 +200,21 @@ namespace AvatarBattleArena
             const int MinimumAttribute = 5;
             const int MaximumAttribute = 90;
 
-            //const int MinimumAttack = 10;
-            //const int MaximumAttack = 70;
-
-            //const int MinimumDefense = 10;
-            //const int MaximumDefense = 80;
-
-            //const int MinimumHealth = 20;
-            //const int MaximumHealth = 80;
-
             bool valid = false;
             bool validAttack;
             bool validDefense;
             bool validHealth;
-            int attack;
-            int defense;
-            int health;
 
             validAttack = int.TryParse(
-                avatar[2], out attack
+                avatar[2], out int attack
             );
 
             validDefense = int.TryParse(
-                avatar[3], out defense
+                avatar[3], out int defense
             );
 
             validHealth = int.TryParse(
-                avatar[4], out health
+                avatar[4], out int health
             );
 
             if (validAttack &&
@@ -240,14 +229,6 @@ namespace AvatarBattleArena
                     defense <= MaximumAttribute &&
                     health >= MinimumAttribute &&
                     health <= MaximumAttribute
-
-
-                    //attack >= MinimumAttack &&
-                    //attack <= MaximumAttack &&
-                    //defense >= MinimumDefense &&
-                    //defense <= MaximumDefense &&
-                    //health >= MinimumHealth &&
-                    //health <= MaximumHealth
 
                     )
                 {
@@ -275,6 +256,7 @@ namespace AvatarBattleArena
             string[] avatarOne,
             string[] avatarTwo,
             bool avatarOneStarts,
+            //int matchCounter)
             int matchNumber)
         {
             const int MaximumExchanges = 7;
@@ -308,6 +290,10 @@ namespace AvatarBattleArena
             WriteLine(
                 "\n================================\n" +
                 "          BATTLE BEGINS!        \n" +
+
+                //"================================" +
+                //$"          MATCH #{matchCounter}             " +
+                //$" {avatarOne} vs. {avatarTwo} " +
                 "================================\n" +
                 "               MATCH #" + matchNumber + "\n" +
                 "   " + names[0] + "  vs. " + names[1] + "\n" +
