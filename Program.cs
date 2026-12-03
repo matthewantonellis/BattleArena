@@ -1,4 +1,4 @@
-﻿
+
 /**************************************************************
  * Course: DEV110
  * Instructor: Phil Duncan
@@ -64,8 +64,23 @@ namespace AvatarBattleArena
                     matchNumber
                 );
 
-                //Each time a battle ends, the program switches which avatar gets to go first next time.
-                avatarOneStarts = !avatarOneStarts;
+                 //Ask the player if they want to switch the starting attacker
+                Write("\nWould you like to switch the starting attacker for the next match? y/n: ");
+                string switchStarter = ReadLine().Trim().ToUpper() ?? "";
+
+                if (switchStarter == "Y")
+                {
+                    avatarOneStarts = !avatarOneStarts;
+                    WriteLine("The starting attacker has been swapped.");
+                }
+                else if (switchStarter == "N")
+                {
+                    WriteLine("The current starting attacker will remain.");
+                }
+                else 
+                {
+                    WriteLine("Invalid input. The starting attacker will remain the same by default.");
+                }
 
                 WriteLine(
                     "\n1. Fight again\n" +
