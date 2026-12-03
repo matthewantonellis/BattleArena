@@ -39,7 +39,8 @@ namespace AvatarBattleArena
             bool avatarOneStarts = true;
             int menuChoice;
             int matchNumber = 0;
-            WriteLine(Directory.GetCurrentDirectory());
+            int winner = 0;
+            
             WriteLine(
                 "================================\n" +
                 "       AVATAR BATTLE ARENA      \n" +
@@ -53,7 +54,7 @@ namespace AvatarBattleArena
             {
                 matchNumber++;
 
-                RunBattle(
+                winner = RunBattle(
                     avatarOne,
                     avatarTwo,
                     avatarOneStarts,
@@ -66,7 +67,8 @@ namespace AvatarBattleArena
                 WriteLine(
                     "\n1. Fight again\n" +
                     "2. Import different avatars\n" +
-                    "3. Exit"
+                    "3. Keep the winner, load new challenger\n" + 
+                    "4. Exit"
                 );
 
                 menuChoice = ReadMenuChoice();
@@ -82,6 +84,14 @@ namespace AvatarBattleArena
                 {
                     avatarOne = ImportAvatar("Avatar 1");
                     avatarTwo = ImportAvatar("Avatar 2");
+                }
+                else if (menuChoice == 3)
+                {
+                    if (winner == 1)
+                    {
+                        avatarOne = avatarTwo;
+                    }
+                    avatarTwo = ImportAvatar("New Challenger");
                 }
                 else
                 {
@@ -271,7 +281,7 @@ namespace AvatarBattleArena
 		 * The starting attacker alternates between
 		 * successive battles.
 		 */
-        static void RunBattle(
+        static int RunBattle(
             string[] avatarOne,
             string[] avatarTwo,
             bool avatarOneStarts,
@@ -426,6 +436,8 @@ namespace AvatarBattleArena
                 names[loser],
                 remainingHealth[winner]
             );
+
+            return winner;
         }
 
         /*
@@ -587,7 +599,7 @@ namespace AvatarBattleArena
         }
 
         /*
-		 * Accepts a menu selection between 1 and 3.
+		 * Accepts a menu selection between 1 and 4.
 		 *
 		 * Output: A validated integer menu choice.
 		 */
@@ -599,7 +611,7 @@ namespace AvatarBattleArena
 
             while (!validChoice)
             {
-                Write("\nYour choice (1-3): ");
+                Write("\nYour choice (1-4): ");
                 input = Console.ReadLine() ?? "";
 
                 validChoice = int.TryParse(
@@ -609,13 +621,13 @@ namespace AvatarBattleArena
                 if (validChoice)
                 {
                     validChoice =
-                        choice >= 1 && choice <= 3;
+                        choice >= 1 && choice <= 4;
                 }
 
                 if (!validChoice)
                 {
                     WriteLine(
-                        "Please enter 1, 2, or 3."
+                        "Please enter 1, 2, 3 or 4."
                     );
                 }
             }
