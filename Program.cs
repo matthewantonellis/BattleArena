@@ -77,6 +77,7 @@ namespace AvatarBattleArena
                     WriteLine(
                         "\nPreparing another battle..."
                     );
+                    WriteLine("Same matchup: " + avatarOne[0]+" VS. "+ avatarTwo[0]);
                 }
                 else if (menuChoice == 2)
                 {
