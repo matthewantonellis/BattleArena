@@ -1,10 +1,10 @@
-﻿
+
 /**************************************************************
  * Course: DEV110
  * Instructor: Phil Duncan
  * Term: Fall 2026
  *
- * Programmer: 
+ * Programmer: Pod 1
  * Assignment: Avatar Battle System
  *
  * Description:
@@ -15,8 +15,10 @@
  *
  * Revision  Date        Comment
  * --------  ----------  -------------------------------
- * 1.0       11/18/2026  Initial prototype
+ * 1.0       11/18/2026  Initial Commit
+ * 1.1       12/8/2026   Fixed matches getting stuck at 6.
  **************************************************************/
+
 
 using static System.Console;
 using static System.IO.File;
@@ -25,6 +27,7 @@ namespace AvatarBattleArena
 {
     class BattleSystem
     {
+
         /*
 		 * Controls avatar selection, battle execution,
 		 * and the option to play additional battles.
@@ -36,8 +39,8 @@ namespace AvatarBattleArena
             bool keepPlaying = true;
             bool avatarOneStarts = true;
             int menuChoice;
-            int matchCounter = 0;
-
+            int matchNumber = 1;
+            WriteLine(Directory.GetCurrentDirectory());
             WriteLine(
                 "================================\n" +
                 "       AVATAR BATTLE ARENA      \n" +
@@ -53,7 +56,7 @@ namespace AvatarBattleArena
                     avatarOne,
                     avatarTwo,
                     avatarOneStarts,
-                    matchCounter
+                    matchNumber
                 );
 
                 //Each time a battle ends, the program switches which avatar gets to go first next time.
@@ -69,7 +72,7 @@ namespace AvatarBattleArena
 
                 if (menuChoice == 1)
                 {
-                    matchCounter++;
+                    //matchCounter++;
                     WriteLine(
                         "\nPreparing another battle..."
                     );
@@ -83,6 +86,8 @@ namespace AvatarBattleArena
                 {
                     keepPlaying = false;
                 }
+
+                matchNumber++;
             }
 
             WriteLine(
@@ -109,9 +114,6 @@ namespace AvatarBattleArena
             string[] fileContents;
             string fileName;
             bool validCard = false;
-            int attack;
-            int defense;
-            int health;
 
             while (!validCard)
             {
@@ -195,33 +197,21 @@ namespace AvatarBattleArena
             const int MinimumAttribute = 5;
             const int MaximumAttribute = 90;
 
-            //const int MinimumAttack = 10;
-            //const int MaximumAttack = 70;
-
-            //const int MinimumDefense = 10;
-            //const int MaximumDefense = 80;
-
-            //const int MinimumHealth = 20;
-            //const int MaximumHealth = 80;
-
             bool valid = false;
             bool validAttack;
             bool validDefense;
             bool validHealth;
-            int attack;
-            int defense;
-            int health;
 
             validAttack = int.TryParse(
-                avatar[2], out attack
+                avatar[2], out int attack
             );
 
             validDefense = int.TryParse(
-                avatar[3], out defense
+                avatar[3], out int defense
             );
 
             validHealth = int.TryParse(
-                avatar[4], out health
+                avatar[4], out int health
             );
 
             if (validAttack &&
@@ -236,14 +226,6 @@ namespace AvatarBattleArena
                     defense <= MaximumAttribute &&
                     health >= MinimumAttribute &&
                     health <= MaximumAttribute
-
-
-                    //attack >= MinimumAttack &&
-                    //attack <= MaximumAttack &&
-                    //defense >= MinimumDefense &&
-                    //defense <= MaximumDefense &&
-                    //health >= MinimumHealth &&
-                    //health <= MaximumHealth
 
                     )
                 {
@@ -271,7 +253,7 @@ namespace AvatarBattleArena
             string[] avatarOne,
             string[] avatarTwo,
             bool avatarOneStarts,
-            int matchCounter)
+            int matchNumber)
         {
             const int MaximumExchanges = 7;
 
@@ -304,9 +286,9 @@ namespace AvatarBattleArena
             WriteLine(
                 "\n================================\n" +
                 "          BATTLE BEGINS!        \n" +
-                "================================" +
-                $"          MATCH #{matchCounter}             " +
-                $" {avatarOne} vs. {avatarTwo} " +
+                "================================\n" +
+                "               MATCH #" + matchNumber + "\n" +
+                "   " + names[0] + "  vs. " + names[1] + "\n" +
                 "================================"
             );
 
